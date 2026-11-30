@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>雀越 MJ360 自动麻将机 · 美国电压 110V</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@400;500&display=swap">
+<style>
+:root{--bg:#EDF1ED;--ink:#12261F;--mute:#4D625A;--felt:#17493A;--felt2:#0F3328;--tile:#F8F5EA;--line:#C9D5CD;--gold:#C79A3B;--red:#B3261E;--card:#FFFFFF;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1A16;--ink:#E8EFEA;--mute:#9DB2A8;--line:#27403A;--card:#14261F}}
+:root[data-theme="dark"]{--bg:#0D1A16;--ink:#E8EFEA;--mute:#9DB2A8;--line:#27403A;--card:#14261F}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+h1,h2,h3{font-family:"Noto Serif SC","Songti SC",SimSun,serif;line-height:1.25;margin:0}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+header.top b{font-family:"Noto Serif SC",serif;font-size:18px}
+header.top a{font-size:14px;text-decoration:none;border:1px solid currentColor;padding:6px 14px;border-radius:999px}
+.hero{background:var(--felt);color:#F3EFE0;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding-top:8px;padding-bottom:64px}
+.hero h1{font-size:clamp(34px,6vw,60px);font-weight:900;letter-spacing:.02em}
+.hero p{max-width:30em;color:#CFE0D6;margin:18px 0 28px}
+.btn{display:inline-block;background:var(--gold);color:#201807;font-weight:500;padding:12px 26px;border-radius:8px;text-decoration:none;border:0;font:inherit;font-weight:500;cursor:pointer}
+.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;transform:rotate(-4deg)}
+.t{aspect-ratio:3/4;background:var(--tile);color:#1B2A27;border-radius:10px;border-bottom:8px solid #2E8B6E;box-shadow:0 3px 0 #0A2219;display:grid;place-items:center;font:900 clamp(34px,7vw,64px)/1 "Noto Serif SC",serif}
+.t.r{color:var(--red)}
+.t:nth-child(2){animation:hop 1.6s .3s ease-out 1}
+@keyframes hop{30%{transform:translateY(-18px)}60%{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.t:nth-child(2){animation:none}}
+section{padding:64px 0}
+h2{font-size:clamp(26px,4vw,36px);margin-bottom:8px}
+.sub{color:var(--mute);margin:0 0 32px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.art{background:var(--felt2);padding:20px;display:grid;place-items:center}
+.art svg{width:100%;max-width:240px;height:auto}
+.body{padding:22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.price{font:900 34px/1 "Noto Serif SC",serif}
+.price small{font:400 14px "Noto Sans SC",sans-serif;color:var(--mute)}
+ul{margin:0;padding-left:1.2em;color:var(--mute)}
+li{margin:4px 0}
+.card .btn{margin-top:auto;text-align:center}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left}
+th{font-weight:500;color:var(--mute)}
+form{display:grid;gap:14px;max-width:560px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+input,select{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#out{display:none;margin-top:24px;max-width:560px;border:1px solid var(--gold);border-radius:12px;padding:18px;background:var(--card)}
+#out pre{white-space:pre-wrap;font:inherit;margin:0 0 12px}
+footer{padding:32px 0 48px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:720px){.hero .wrap,.grid,.row{grid-template-columns:1fr}.tiles{max-width:300px}}
+</style>
+</head>
+<body>
+<div class="hero">
+ <div class="wrap">
+  <header class="top" style="grid-column:1/-1;width:100%;padding-left:0;padding-right:0"><b>雀越 MJ360</b><a href="#order">立即下单</a></header>
+  <div>
+   <h1>在美国，也能一键开局</h1>
+   <p>雀越 MJ360 自动麻将机，美国标准 110V 电压，插上就能用。自动洗牌、自动码牌，四个人坐下就打，不用再手搓。两款任选。</p>
+   <a class="btn" href="#models">看两款机型</a>
+  </div>
+  <div class="tiles" aria-hidden="true"><div class="t r">中</div><div class="t">發</div><div class="t r">東</div><div class="t">八</div><div class="t r">萬</div><div class="t">白</div></div>
+ </div>
+</div>
+
+<section id="models"><div class="wrap">
+ <h2>两款机型</h2>
+ <p class="sub">都是美国电压，都是全自动。区别在出牌结构和价格。</p>
+ <div class="grid">
+  <article class="card">
+   <div class="art"><svg viewBox="0 0 240 150" role="img" aria-label="直上机示意"><rect x="10" y="70" width="220" height="70" rx="10" fill="#17493A" stroke="#C79A3B" stroke-width="3"/><g fill="#F8F5EA"><rect x="50" y="40" width="22" height="30" rx="3"/><rect x="82" y="40" width="22" height="30" rx="3"/><rect x="114" y="40" width="22" height="30" rx="3"/><rect x="146" y="40" width="22" height="30" rx="3"/><rect x="178" y="40" width="22" height="30" rx="3"/></g><path d="M120 28V8m-9 9 9-9 9 9" stroke="#C79A3B" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
+   <div class="body">
+    <h3>直上机</h3>
+    <div class="price">$699 <small>美元</small></div>
+    <ul><li>牌从桌面下直线升起</li><li>110V 美国电压</li><li>结构简单，入门首选</li></ul>
+    <a class="btn" href="#order" data-pick="直上机">选这款</a>
+   </div>
+  </article>
+  <article class="card">
+   <div class="art"><svg viewBox="0 0 240 150" role="img" aria-label="旋翼机示意"><rect x="10" y="70" width="220" height="70" rx="10" fill="#17493A" stroke="#C79A3B" stroke-width="3"/><g fill="#F8F5EA"><rect x="50" y="40" width="22" height="30" rx="3"/><rect x="82" y="40" width="22" height="30" rx="3"/><rect x="114" y="40" width="22" height="30" rx="3"/><rect x="146" y="40" width="22" height="30" rx="3"/><rect x="178" y="40" width="22" height="30" rx="3"/></g><path d="M170 18a36 36 0 1 0-8 22m8-22v-14m0 14h-14" stroke="#C79A3B" stroke-width="4" fill="none" stroke-linecap="round" transform="translate(-20 0)"/></svg></div>
+   <div class="body">
+    <h3>旋翼机</h3>
+    <div class="price">$750 <small>美元</small></div>
+    <ul><li>旋翼式出牌结构</li><li>110V 美国电压</li><li>比直上机贵 $51，升级款</li></ul>
+    <a class="btn" href="#order" data-pick="旋翼机">选这款</a>
+   </div>
+  </article>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <h2>对比</h2>
+ <p class="sub">一张表看清两款的区别。</p>
+ <div class="tbl"><table>
+  <tr><th></th><th>直上机</th><th>旋翼机</th></tr>
+  <tr><td>价格</td><td>$699</td><td>$750</td></tr>
+  <tr><td>电压</td><td>美国 110V</td><td>美国 110V</td></tr>
+  <tr><td>出牌方式</td><td>直线升起</td><td>旋翼式</td></tr>
+  <tr><td>适合</td><td>预算优先、家用入门</td><td>想要升级款的牌友</td></tr>
+ </table></div>
+</div></section>
+
+<section id="order" style="padding-top:0"><div class="wrap">
+ <h2>下单</h2>
+ <p class="sub">填好信息，生成订单后发给我们确认。运费与税费在确认订单时告知。</p>
+ <form id="f">
+  <div class="row">
+   <label>姓名<input name="n" required autocomplete="name"></label>
+   <label>微信或电话<input name="c" required></label>
+  </div>
+  <div class="row">
+   <label>机型<select name="m" id="m"><option value="直上机">直上机 $699</option><option value="旋翼机">旋翼机 $750</option></select></label>
+   <label>数量<input name="q" id="q" type="number" min="1" max="10" value="1" required></label>
+  </div>
+  <label>收货地址（州、城市、邮编）<input name="a" required autocomplete="street-address"></label>
+  <button class="btn" type="submit">生成订单</button>
+ </form>
+ <div id="out" role="status"><pre id="txt"></pre><button class="btn" type="button" id="cp">复制订单内容</button></div>
+</div></section>
+
+<footer><div class="wrap">© 雀越 MJ360 自动麻将机。价格为机器价格，不含运费与税费。联系方式：请在上线前替换为你的微信 / 电话。</div></footer>
+
+<script>
+(function(){
+var P={"直上机":699,"旋翼机":750},m=document.getElementById("m");
+document.querySelectorAll("[data-pick]").forEach(function(a){a.addEventListener("click",function(){m.value=a.dataset.pick})});
+var out=document.getElementById("out"),txt=document.getElementById("txt");
+document.getElementById("f").addEventListener("submit",function(e){
+ e.preventDefault();var d=new FormData(e.target),q=Math.max(1,parseInt(d.get("q"),10)||1),t=P[d.get("m")]*q;
+ txt.textContent="订单\n机型：自动麻将机（"+d.get("m")+"，美国 110V）\n数量："+q+"\n机器合计：$"+t+"（不含运费与税费）\n姓名："+d.get("n")+"\n联系方式："+d.get("c")+"\n收货地址："+d.get("a");
+ out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+document.getElementById("cp").addEventListener("click",function(){
+ var b=this;try{navigator.clipboard.writeText(txt.textContent).then(function(){b.textContent="已复制"},function(){b.textContent="请手动选中复制"})}catch(x){b.textContent="请手动选中复制"}
+});
+})();
+</script>
+</body>
+</html>
